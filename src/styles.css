@@ -216,3 +216,7 @@
 .project-featured p{font-size:13px;max-width:640px}
 .featured-badge{font:9px 'DM Mono',monospace;letter-spacing:1.2px;color:#07130f;background:var(--accent);border-radius:3px;padding:4px 7px}
 .light-mode .project-featured{background:linear-gradient(120deg,rgba(8,127,104,.08),rgba(255,255,255,.85) 45%)}
+.skill-featured{grid-column:1/-1;--accent:var(--mint);border-color:rgba(143,255,224,.35);background:linear-gradient(120deg,rgba(143,255,224,.08),rgba(16,22,37,.85) 50%,rgba(155,140,255,.06))}
+.skill-featured .skill-card-head h3{font-size:15px}
+.skill-featured .featured-badge{color:var(--bg)}
+.light-mode .skill-featured{background:linear-gradient(120deg,rgba(8,127,104,.09),rgba(255,255,255,.85) 50%)}

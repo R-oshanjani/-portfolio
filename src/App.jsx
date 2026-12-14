@@ -13,7 +13,7 @@ const profile = {
 }
 
 const projects = [
-  { title: 'Face Recognition Attendance System', type: 'Machine Learning', featured: true, description: 'A computer vision system that detects and recognises registered faces from a live camera feed and automatically records attendance, removing manual roll calls.', stack: ['Python', 'Computer Vision', 'Face Recognition', 'OpenCV'], repo: 'https://github.com/R-oshanjani/Face-Recognition-Attendance-System_', number: '01', accent: 'mint', icon: ScanFace },
+  { title: 'Face Recognition Attendance System', type: 'Computer Vision', featured: true, description: 'A computer vision system that detects and recognises registered faces from a live camera feed and automatically records attendance, removing manual roll calls.', stack: ['Python', 'Computer Vision', 'Face Recognition', 'OpenCV'], repo: 'https://github.com/R-oshanjani/Face-Recognition-Attendance-System_', number: '01', accent: 'mint', icon: ScanFace },
   { title: 'ResearchPilot AI', type: 'AI / GenAI', description: 'An AI research assistant designed to streamline research workflows and help users explore information more effectively.', stack: ['Python', 'Django', 'AI Agents', 'React'], repo: 'https://github.com/R-oshanjani/RESEARCHPILOT-AI', number: '02', accent: 'mint', icon: BrainCircuit },
   { title: 'Generative AI Document Q&A Chatbot', type: 'AI / GenAI', description: 'A retrieval-augmented generation chatbot that lets users ask questions and get grounded answers from their document collection.', stack: ['LangChain', 'RAG', 'FAISS', 'Django REST', 'React'], repo: 'https://github.com/R-oshanjani/rag-chatbot', number: '03', accent: 'violet', icon: Sparkles },
   { title: 'AI Resume Analyzer', type: 'Machine Learning', description: 'A resume analysis and job recommendation application combining NLP, similarity scoring and ML techniques.', stack: ['React', 'Django REST', 'spaCy', 'TF-IDF'], repo: 'https://github.com/R-oshanjani', number: '04', accent: 'blue', icon: Layers3 },
@@ -23,13 +23,14 @@ const projects = [
 ]
 
 const skillGroups = [
+  { title: 'Computer Vision', icon: ScanFace, featured: true, skills: ['OpenCV', 'Face Detection', 'Face Recognition', 'Image Processing', 'Object Detection', 'Real-time Video Processing', 'CNNs', 'dlib', 'face_recognition', 'NumPy'] },
   { title: 'AI & Generative AI', icon: BrainCircuit, skills: ['Machine Learning', 'Deep Learning', 'RAG', 'LangChain', 'LangGraph', 'LlamaIndex', 'FAISS', 'Chroma', 'Prompt Engineering', 'Hugging Face'] },
   { title: 'Backend & APIs', icon: Terminal, skills: ['Python', 'Django', 'Django REST Framework', 'REST APIs', 'JWT', 'SQL'] },
   { title: 'Frontend', icon: Code2, skills: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS'] },
   { title: 'Data & Tools', icon: Database, skills: ['PostgreSQL', 'MySQL', 'SQLite', 'Pandas', 'NumPy', 'Scikit-learn', 'Git', 'GitHub', 'Docker'] },
 ]
 
-const filters = ['All', 'AI / GenAI', 'Machine Learning', 'Full Stack', 'Data Science']
+const filters = ['All', 'Computer Vision', 'AI / GenAI', 'Machine Learning', 'Full Stack', 'Data Science']
 const fadeUp = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { duration: .55, ease: 'easeOut' } } }
 
 function SectionHeading({ eyebrow, title, note }) {
@@ -130,7 +131,7 @@ function App() {
       </section>
 
       <section className="content-section section-wrap" id="skills"><SectionHeading eyebrow="MY TOOLKIT" title={<>Tools I use to<br/><em>make things work.</em></>} note="A practical toolkit across AI, backend development, frontend and data."/>
-        <div className="skills-grid">{skillGroups.map((group, i) => <motion.div key={group.title} variants={fadeUp} initial="hidden" whileInView="show" viewport={{once:true}} transition={{delay:i*.07}} className="skill-card"><div className="skill-card-head"><span className="skill-icon"><group.icon size={19}/></span><h3>{group.title}</h3><span className="skill-count">0{i+1}</span></div><div className="skill-tags">{group.skills.map(skill=><span key={skill}>{skill}</span>)}</div></motion.div>)}</div>
+        <div className="skills-grid">{skillGroups.map((group, i) => <motion.div key={group.title} variants={fadeUp} initial="hidden" whileInView="show" viewport={{once:true}} transition={{delay:i*.07}} className={`skill-card${group.featured?' skill-featured':''}`}><div className="skill-card-head"><span className="skill-icon"><group.icon size={19}/></span><h3>{group.title}</h3>{group.featured&&<span className="featured-badge">SPECIALISATION</span>}<span className="skill-count">0{i+1}</span></div><div className="skill-tags">{group.skills.map(skill=><span key={skill}>{skill}</span>)}</div></motion.div>)}</div>
       </section>
 
       <section className="content-section section-wrap" id="projects"><SectionHeading eyebrow="SELECTED WORK" title={<>Projects with a<br/><em>purpose.</em></>} note="A selection of projects across AI applications, machine learning and full-stack development."/>
